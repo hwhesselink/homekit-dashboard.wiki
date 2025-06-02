@@ -1,5 +1,3 @@
-# Installation
-
 The [README][basicInstallationUrl] explains how to do a basic install if you already have [HACS][hacsUrl] installed.
 This page goes into more detail.
 
@@ -12,21 +10,21 @@ The most common ways to do this are:
 
 They can all be installed via `Settings->Add-ons`.
 
-## Installing HACS
+# Installing HACS
 If you want to install HACS follow the instructions [here][hacsInstallUrl].
 For simple no need for have access to the file system...
 but must have a Github account
 
-## Dependencies
+# Dependencies
 These can all be installed via HACS or manually, see their Github pages.
 
-### Mushroom card collection
+## Mushroom card collection
 Most of the cards Homekit Dashboard uses are mushroom cards.
 Install manually via [Github][mushroomCards] or via HACS:
 
 [![Open in HACS at your Home Assistant instance.][hacsBadge]][mushroomCardsHacs]
 
-### Card-mod 3
+## Card-mod 3
 Used by Homekit Dashboard to style and tune various elements using CSS.
 Install manually via [Github][cardMod] or via HACS:
 
@@ -34,7 +32,7 @@ Install manually via [Github][cardMod] or via HACS:
 
 Once installed follow the steps under [Performance improvements][cardMod].
 
-### Kiosk mode
+## Kiosk mode
 This is optional.
 It allows extra control of the layout of the dashboard.
 If installed it will by default remove the unused overflow button (top right) and the sidebar and menu button (top left) for non-admin users and on mobile devices.
@@ -48,13 +46,13 @@ Install manually via [Github][kioskMode] or via HACS:
 
 [![Open in HACS at your Home Assistant instance.][hacsBadge]][kioskModeHacs]
 
-## Installing Homekit Dashboard
-### Via HACS
+# Installing Homekit Dashboard
+## Via HACS
 This is the easiest way:
 
 [![Open in HACS at your Home Assistant instance.][hacsBadge]][homekitDashboardHacs]
 
-### Manual Install
+## Manual Install
 If installing manually then on your Home Assistant instance:
 1. If it does not exist create the directory _/config/www_ and reboot Home Assistant
 1. Download the [latest][latestRelease] release and unpack it
@@ -62,7 +60,7 @@ If installing manually then on your Home Assistant instance:
 1. Rename _/config/www/homekit-dashboard.js_ to _/config/www/homekit-dashboard.js?v=x.y.z_ where x.y.z is the version number of the release - this allows the front-end to recognize updates and flush its cache
 1. Add the file as a resource:
 
-#### If using storage mode (the default)
+### If using storage mode (the default)
 1. Go to `Settings->Dashboards`, click the 3 vertical dots at the top-right corner and select _Resources_ (Note:
 if you do not see _Resources_ you need to enable _Advanced Mode_ in your User Profile)
 1. Click on _ADD RESOURCE_
@@ -70,7 +68,7 @@ if you do not see _Resources_ you need to enable _Advanced Mode_ in your User Pr
 1. Make sure the _Resource type_ is set to _Javascript module_
 1. Click _CREATE_
 
-#### If using YAML mode
+### If using YAML mode
 1. Edit your [configuration.yaml][haConfigURL] file and add the module as an [extra_module_url][haExtraModuleURL]:
 
    ```yaml
