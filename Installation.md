@@ -30,7 +30,7 @@ Install manually via [Github][cardMod] or via HACS:
 
 [![Open in HACS at your Home Assistant instance.][hacsBadge]][cardModHacs]
 
-Once installed follow the steps under [Performance improvements][cardMod].
+Once installed follow the steps under [Performance improvements][cardModOptim].
 
 ## Kiosk mode
 This is optional.
