@@ -10,15 +10,15 @@ The most common ways to do this are:
 
 They can all be installed via `Settings->Add-ons`.
 
-# Installing HACS
+# Installing HACS (recommended)
 If you want to install HACS follow the instructions [here][hacsInstallUrl].
-For simple no need for have access to the file system...
-but must have a Github account
+The requirement to have access to the Home Assistant file system can be ignored if you're just doing a basic install.
+You must have a valid [Github](https://github.com) account to link with HACS.
 
 # Dependencies
 These can all be installed via HACS or manually, see their Github pages.
 
-## Mushroom card collection
+## Mushroom cards
 Most of the cards Homekit Dashboard uses are mushroom cards.
 Install manually via [Github][mushroomCards] or via HACS:
 
