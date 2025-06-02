@@ -5,7 +5,7 @@ if a device is assigned to an area all its entities are also assigned to that ar
 Area and label assignment can be done piece-meal or in bulk but only needs to be done once.
 Home Assistant supports easy bulk assigning except for assigning entities to areas.
 
-## Areas
+# Areas
 Areas can really simplify automations, etc. and are a good idea in general, but Homekit Dashboard won't work at all without them.
 For my personal home system I make every room an area, plus garage, front porch, garden and a generic "outside".
 
@@ -16,7 +16,7 @@ Once created clicking on the pen icon allows specifying related temperature and 
 If relevant it can also be useful to add floors (_CREATE FLOOR_ on the same page).
 This allows for e.g. "Turn off all downstairs lights".
 
-## Labels
+# Labels
 Homekit Dashboard needs 3 labels:
 - `On Home View`
 - `Favorite`
@@ -33,11 +33,11 @@ The _On Home View_ and _Favorite_ labels only influence whether and how an entit
 The _In Summaries_ label only influences how/if badges are shown on the home and view pages.
 Badges on area pages show summaries for the sensors in that area.
 
-## Assigning areas and labels
+# Assigning areas and labels
 It can be a lot of work to assign areas and labels if starting from scratch.
 The following procedure tries to minimize that:
 
-### Devices
+## Devices
 Assign devices (and all their entities) to areas:
 
 1. Go to `Settings->Devices & services` and select the `Devices` tab
@@ -50,8 +50,8 @@ Assign devices (and all their entities) to areas:
 
 Devices can have labels assigned to them but these are not used by Homekit Dashboard.
 
-### Entities
-#### Areas
+## Entities
+### Areas
 Entities that don't inherit an area from a device, or where the area is different from the device, need to be set separately.
 At the moment Home Assistant does not have an option to do this in bulk so this is the process I use:
 
@@ -69,7 +69,7 @@ At the moment Home Assistant does not have an option to do this in bulk so this 
 
 Selecting one or a few domains at a time from the _Domain_ list in the _Filters_ section can make it easier to deal with a long entities list.
 
-#### Labels
+### Labels
 Assign labels to entities:
 
 1. Go to `Settings->Devices & services` and select the `Entities` tab
@@ -86,38 +86,7 @@ Assign labels to entities:
 
 Entities will appear in the dashboard as they are assigned to areas and given labels.
 
-## Hiding entities
+# Hiding entities
 Sometimes an entity will be put on the dashboard that's not wanted.
 For instance a templated fan might show up twice: once for the actual fan and once for the template.
 Turning off _Visible_ in the entity settings for the actual fan will prevent it from appearing on the dashboard.
-
-[hacsBadge]: https://my.home-assistant.io/badges/hacs_repository.svg
-
-[releaseBadge]: https://img.shields.io/github/v/tag/digilive/mushroom-strategy?filter=v2.3.2&label=Release
-
-[sponsorBadge]: https://img.shields.io/badge/Sponsor_him-%E2%9D%A4-%23db61a2.svg?&logo=github&color=%23fe8e86
-
-<!-- Repository References -->
-
-[repositoryUrl]: https://github.com/hwhesselink/homekit-dashboard
-[issuesUrl]: https://github.com/hwhesselink/homekit-dashboard/issues
-[discussionsUrl]: https://github.com/hwhesselink/homekit-dashboard/discussions
-[wikiUrl]: https://github.com/hwhesselink/homekit-dashboard/wiki
-[installationUrl]: https://github.com/hwhesselink/homekit-dashboard/wiki/Installation
-[configurationUrl]: CONFIGURATION.md
-[homekitDashboardHacs]: https://my.home-assistant.io/redirect/hacs_repository/?owner=hwhesselink&repository=homekit-dashboard&category=plugin
-
-[mushroomCards]: https://github.com/piitaya/lovelace-mushroom
-[mushroomCardsHacs]: https://my.home-assistant.io/redirect/hacs_repository/?owner=piitaya&repository=lovelace-mushroom
-[cardMod]: https://github.com/thomasloven/lovelace-card-mod
-[cardModHacs]: https://my.home-assistant.io/redirect/hacs_repository/?owner=thomasloven&repository=lovelace-card-mod
-[kioskMode]: https://github.com/NemesisRE/kiosk-mode
-[kioskModeHacs]: https://my.home-assistant.io/redirect/hacs_repository/?owner=NemesisRE&repository=kiosk-mode
-[kioskModeVersion]: https://github.com/NemesisRE/kiosk-mode#installation
-
-<!-- Other References -->
-
-[hacsUrl]: https://hacs.xyz
-[hacsInstallUrl]: https://www.hacs.xyz/docs/use
-
-[miniGraphUrl]: https://github.com/kalkih/mini-graph-card
