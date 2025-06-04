@@ -36,11 +36,12 @@ Once installed follow the steps under [Performance improvements][cardModOptim].
 This is optional.
 It allows extra control of the layout of the dashboard.
 If installed it will by default remove the unused overflow button (top right) and the sidebar and menu button (top left) for non-admin users and on mobile devices.
-You can define a boolean helper to toggle visibility of the menu button, see >> CONFIGURATION <<
+You can define a boolean helper to toggle visibility of the menu button, see [here][configureKioskUrl].
 
 > [!IMPORTANT]
 > See [here][kioskModeVersion] for information about version compatibility.
 > If you're running a version of Home Assistant earlier than 2025.5.0 then you need to install Kiosk Mode v6.7.0 or earlier.
+> If you install the pre-release version (v8) of Kiosk Mode you need to [manually set][configureKioskNewUrl] the configuration.
 
 Install manually via [Github][kioskMode] or via HACS:
 
@@ -54,7 +55,7 @@ This is the easiest way:
 
 ## Manual Install
 If installing manually then on your Home Assistant instance:
-1. If it does not exist create the directory _/config/www_ and reboot Home Assistant
+1. If it does not exist create the directory _/config/www_ and restart Home Assistant
 1. Download the [latest][latestRelease] release and unpack it
 1. Copy the contents of the unpacked _dist_ directory to _/config/www_
 1. Rename _/config/www/homekit-dashboard.js_ to _/config/www/homekit-dashboard.js?v=x.y.z_ where x.y.z is the version number of the release - this allows the front-end to recognize updates and flush its cache
@@ -80,7 +81,7 @@ if you do not see _Resources_ you need to enable _Advanced Mode_ in your User Pr
 1. Under `Check and restart` click on _CHECK CONFIGURATION_ to verify the configuration
 1. Under `YAML configuration reloading` click on _ALL YAML CONFIGURATION_
 
-After the resource has been added continue with [Configuring Homekit Dashboard][basicInstallationUrl] at the step beginning with _Restart Home Assistant:_
+After the resource has been added continue with [Configuring Homekit Dashboard][basicInstallationUrl] at the step beginning with "Restart Home Assistant: ".
 
 <!-- Repository References -->
 [repositoryUrl]: https://github.com/hwhesselink/homekit-dashboard
@@ -91,6 +92,9 @@ After the resource has been added continue with [Configuring Homekit Dashboard][
 [installationUrl]: https://github.com/hwhesselink/homekit-dashboard/wiki#installation
 [latestRelease]: https://github.com/hwhesselink/homekit-dashboard/releases/latest
 [homekitDashboardHacs]: https://my.home-assistant.io/redirect/hacs_repository/?owner=hwhesselink&repository=homekit-dashboard&category=plugin
+[configurationUrl]: https://github.com/hwhesselink/homekit-dashboard/wiki/Configuration
+[configureKioskUrl]: https://github.com/hwhesselink/homekit-dashboard/wiki/Configuration#kiosk-mode
+[configureKioskNewUrl]: https://github.com/hwhesselink/homekit-dashboard/wiki/Configuration#kiosk-mode-new-style-config
 
 <!-- Dependency References -->
 [mushroomCards]: https://github.com/piitaya/lovelace-mushroom#-mushroom

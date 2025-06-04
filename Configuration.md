@@ -6,7 +6,7 @@
 > [!IMPORTANT]
 > Starting with [version v8.0.0-beta.0](https://github.com/NemesisRE/kiosk-mode/releases/v8.0.0-beta.0) the configuration format for Kiosk Mode has changed.
 > This means that if you're running this pre-release version you need to manually define the configuration.
-> See _link below_ for details
+> See [below](#kiosk-mode-new-style-config) for details
 
 # Dashboard configuration
 Several aspects of Homekit Dashboard can be configured via a _config_ entry in dashboard settings:
@@ -98,6 +98,9 @@ Views can be reordered or left out altogether.
 ## Areas
 TBD
 
+## Domains
+TBD
+
 ## Kiosk Mode
 If installed this allows various pieces of the dashboard layout to be hidden or disabled, optionally depending on the user name, admin/non-admin user, whether on a mobile device, and entity settings.
 See the [documentation](https://github.com/NemesisRE/kiosk-mode#config-options) for details.
@@ -169,25 +172,71 @@ config:
 ```
 
 # Setting Background Images
-card-mod for background to set single color?
-discuss how to add backgrounds, (how to add a default?)
-explain how to add to 1 area and then use for default
-how to set image if not HACS
-bg in areas overrides background_img overrides from HACS install
-can be URL
+Homekit Dashboard looks for a background image for views and areas here:
+1. a picture assigned to an area
+1. a default picture specified in the config
+1. a default picture from the HACS install
 
-# configuring via the app
-bg
-area
-labels
+in that order and picks the first one it finds.
+A warning is shown if nothing is found.
 
-## settings - companion app - make dashb def on this device
+A picture can be assigned to an area by 
+1. Go to `Settings->Areas, labels & zones` and select the `Areas` tab
+1. Click the pen next to an Area name
+1. Follow the instructions in the _ADD PICTURE_ field
+1. Click _SAVE_
 
-## long press opens entity settings to change labels and area
+The picture will now show as the background for that area.
 
-# how and why to enable hkdb_show_sidebar
+A default picture can be specified in the config with `background_img`:
 
+```yaml
+config:
+  background_img: /path/to/an/image
+```
 
-NOT TIP: give me stars
-> [!TIP]
-> If you like this package, please star the [project at GitHub][repositoryUrl]!
+The image path can also be a URL.
+Note that using a large image can slow down the dashboard.
+
+Access to the Home Assistant filesystem is limited, mainly to _/config/www_ which is accessed as _/local_.
+So if the steps in [manual install](https://github.com/hwhesselink/homekit-dashboard/wiki/Installation#manual-install) were followed there will be a file `/config/www/view_background.jpg` which would then be specified in the config as:
+
+```yaml
+config:
+  background_img: /local/view_background.jpg
+```
+
+An image that has been set as the background of an area can be used as the default:
+1. Go to `Settings->Areas, labels & zones` and select the `Areas` tab
+1. Click the area image
+1. Get the URL of the image (right-click on the image and select "Copy Image Link" or "Copy Image Address")
+1. Delete the first part of the URL up to _/api/image/serve/..._ and use the result in the config:
+
+    ```yaml
+    config:
+      background_img: /api/image/serve/f16a7c498f0386f9fe6a9d6383763c87/512x512
+    ```
+
+## Setting Background Images via the Companion App
+1. Make sure the sidebar is visible on your mobile device
+1. On the device go to `Settings->Areas, labels & zones` and select the `Areas` tab
+1. Click the pen next to an Area name
+1. Click on _ADD PICTURE_ and then _Take Photo_
+1. Take a picture and crop as desired
+1. Click _SAVE_
+
+# Configuring via the Companion App
+It is possible to change the area and labels of an entity via the app:
+1. Long-click on an entity
+1. On the page that appears click the settings cog at top right
+1. add or remove labels or
+1. select an area (you have to deselect the _Use device area_ toggle)
+
+# Locking down the dashboard
+Do this for e.g. users who have no interest in changing stuff.
+1. Set the dashboard as default
+1. Disable the sidebar
+1. Modify the Kiosk Mode settings to set _block_context_menu_ to true for e.g. non-admin users
+
+# An example config
+TBD
