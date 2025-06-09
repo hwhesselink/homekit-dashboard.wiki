@@ -230,13 +230,28 @@ It is possible to change the area and labels of an entity via the app:
 1. Long-click on an entity
 1. On the page that appears click the settings cog at top right
 1. add or remove labels or
-1. select an area (you have to deselect the _Use device area_ toggle)
+1. select an area (you may have to deselect the _Use device area_ toggle)
 
 # Locking down the dashboard
 Do this for e.g. users who have no interest in changing stuff.
 1. Set the dashboard as default
 1. Disable the sidebar
-1. Modify the Kiosk Mode settings to set _block_context_menu_ to true for e.g. non-admin users
+1. In Kiosk Mode settings set _block_context_menu_ to true for non-admin users or for particular users
 
-# An example config
-TBD
+# An example dashboard config
+The following sets the dashboard name and default background and configures Kiosk Mode for the pre-release version.
+```yaml
+type: custom:homekit-dashboard
+views: []
+config:
+  home_name: My Cool Dashboard
+  background_img: /local/my_cool_background.jpg
+  kiosk_mode:
+    hide_dialog_light_color_actions: true
+    non_admin_settings:
+      hide_overflow: true
+      hide_sidebar: true
+    mobile_settings:
+      hide_overflow: true
+      hide_sidebar: "[[[ !is_state('input_boolean.hkdb_show_sidebar', 'on') ]]]"
+```
