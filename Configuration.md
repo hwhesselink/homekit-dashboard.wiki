@@ -95,12 +95,6 @@ Each group of 3 lines starting with a dash represents a view.
 The view's _area_id_ must remain the same but the _name_ and _icon_ values can be changed.
 Views can be reordered or left out altogether.
 
-## Areas
-TBD
-
-## Domains
-TBD
-
 ## Kiosk Mode
 If installed this allows various pieces of the dashboard layout to be hidden or disabled, optionally depending on the user name, admin/non-admin user, whether on a mobile device, and entity settings.
 See the [documentation](https://github.com/NemesisRE/kiosk-mode#config-options) for details.
