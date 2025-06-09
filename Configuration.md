@@ -101,7 +101,7 @@ See the [documentation](https://github.com/NemesisRE/kiosk-mode#config-options) 
 
 The latest release (v8) will greatly expand how entity settings can be used,
 see the [release notes](https://github.com/NemesisRE/kiosk-mode/releases) for details of the changes.
-Because it is still a pre-release Homekit Dashboard uses the older configuration format, see _below_ for how to use the new format.
+Because it is still a pre-release Homekit Dashboard uses the older configuration format, see [below](#kiosk-mode-new-style-config) for how to use the new format.
 
 The default configuration if there is no _kiosk_mode_ config section, is:
 
