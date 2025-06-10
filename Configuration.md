@@ -1,7 +1,7 @@
 > [!IMPORTANT]
 > The YAML configuration for a dashboard changes after the dashboard has been created.
 > This means that setting an option at create time is slightly different from setting it on an existing dashboard.
-> See [below](#dashboard-configuration) for details
+> See [below](#configuration-at-dashboard-creation-time) for details
 
 > [!IMPORTANT]
 > Starting with [version v8.0.0-beta.0](https://github.com/NemesisRE/kiosk-mode/releases/v8.0.0-beta.0) the configuration format for Kiosk Mode has changed.
@@ -35,7 +35,9 @@ For example to change the name on the home page you add a _home_name_ config ent
 
 1. click on _SAVE_
 
-You can also add config entries directly **at dashboard creation time** but note that the YAML is slightly different:
+
+## Configuration at dashboard creation time
+You can add config entries directly at dashboard creation time in the _Raw configuration editor_ but note that the YAML is slightly different:
 
 ```yaml
 strategy:

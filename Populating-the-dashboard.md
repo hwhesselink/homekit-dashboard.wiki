@@ -46,6 +46,7 @@ Assign devices (and all their entities) to areas:
 1. Click on the _Enter selection mode_ button to the left of the search bar
 1. Select all the devices that are in 1 particular area
 1. Click on _Move to area_ and select that area
+1. Click once or twice on the "select all" button to the left of the device list headers until all selections are cleared
 1. Rinse, repeat for the other areas
 
 Devices can have labels assigned to them but these are not used by Homekit Dashboard.
@@ -58,10 +59,10 @@ At the moment Home Assistant does not have an option to do this in bulk so this 
 1. Go to `Settings->Devices & services` and select the `Entities` tab
 1. In the `Group by` dropdown to the right of the search bar select _Area_
 1. In the same dropdown select _Collapse all_
-1. In the _Entitiy_ column scroll down to _Ungrouped_ and click on it to show only entities without an area
+1. In the _Entity_ column scroll down to _Ungrouped_ and click on it to show only entities without an area
 1. Click on _Filters_ then _Integrations_ and make the same selection as for _Devices_ above
 1. Click on the _Enter selection mode_ button to the left of the search bar
-1. In the entities list select each entity you want to show in the dashboard and click the `Settings` cog at the top of the pop-up
+1. In the entities list select one-by-one each entity you want to show in the dashboard and click the `Settings` cog at the top of the pop-up
     - if there is an _Area_ dropdown select an area there
     - if there isn't, turn off the _Use device area_ toggle and select an area in the _Area_ dropdown that appears
 1. Click _UPDATE_ at bottom right
@@ -79,7 +80,7 @@ Assign labels to entities:
 1. Click on the _Enter selection mode_ button to the left of the search bar
 1. Select all entities that you want to show on the home page
 1. From the _Add label_ dropdown (top right) select _On Home View_
-1. Click once or twice on the "select all" button between the search bar and the entity list to clear all selections
+1. Click once or twice on the "select all" button to the left of the entity list headers until all selections are cleared
 1. Select all entities that you want to be included in the summary badges
 1. From the _Add label_ dropdown select _In Summaries_
 1. _Favorites_ can be added in the same way but it's likely to be easier via the dashboard itself: in the browser or on your mobile device long-click the entity, select the _settings_ cog and select _Favorite_ in the `Add label` field and then click _UPDATE_
