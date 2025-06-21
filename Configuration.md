@@ -235,7 +235,7 @@ Do this for e.g. users who have no interest in changing stuff.
 1. In Kiosk Mode settings set _block_context_menu_ to true for non-admin users or for particular users
 
 # An example dashboard config
-The following sets the dashboard name and default background and configures Kiosk Mode for the pre-release version.
+The following sets the dashboard name and default background, configures Kiosk Mode for the pre-release version, and makes the hkdb_show_sidebar toggle only affect admin users:
 ```yaml
 type: custom:homekit-dashboard
 views: []
@@ -244,10 +244,11 @@ config:
   background_img: /local/my_cool_background.jpg
   kiosk_mode:
     hide_dialog_light_color_actions: true
-    non_admin_settings:
-      hide_overflow: true
-      hide_sidebar: true
+    hide_sidebar: true
+    admin_settings:
+      hide_sidebar: "[[[ !is_state('input_boolean.hkdb_show_sidebar', 'on') ]]]"
     mobile_settings:
       hide_overflow: true
-      hide_sidebar: "[[[ !is_state('input_boolean.hkdb_show_sidebar', 'on') ]]]"
+    non_admin_settings:
+      hide_overflow: true
 ```
