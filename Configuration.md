@@ -21,7 +21,7 @@ Clicking on the temperature or humidity badge in a view brings up a list page wi
 
 Homekit Dashboard uses [domains](#domains) to group entities with similar functionality, e.g. lights.
 
-> [!NOTE]
+> [!IMPORTANT]
 > Everything here is optional, Homekit Dashboard works out of the box with no configuration changes.
 > Use these settings to set e.g. different backgrounds and to make dashboards that are distinct from each other.
 
@@ -137,7 +137,7 @@ and picks the first one it finds, or shows a warning background if no image is f
 
 An image can be:
 + a URL - note that this depends on your internet connection being up for the initial download and after a cache reset
-+ a file on Home Assistant installed as a e.g. an area background - these start with _/api/image/serve/_, see [above](#getting-an-area-background-image-location)
++ a file installed on Home Assistant as, for example, an area background - these start with _/api/image/serve/_, see [above](#getting-an-area-background-image-location)
 + if you have access to the Home Assistant filesystem you can place a file there under _/config/www/_ which will then be available to dashboards under _/local/_ (so a file at /config/www/xyz.jpg would be available as /local/xyz.jpg)
 
 For example this config:
@@ -223,7 +223,7 @@ Areas are pages that show all entities that have been assigned the same area.
 Areas can be shown or hidden using their _area_id_ which can be found here:
 1. Go to `Settings->Areas, labels & zones` and select the `Areas` tab
 1. Click the pen next to an Area name
-1. The area_id is shown at the top below the heading _Area ID_
+1. The area_id is shown at the top under the heading _Area ID_
 
 ### Show and hide areas
 Show all areas, kitchen and dining_room first and in that order, then the rest sorted alphabetically:
@@ -263,7 +263,7 @@ config:
 ```
 
 ## Entities
-Entities can be shown or hidden by their entity_id using _show_entities_ and _hide_entities_ with the same logic as areas above.
+Entities can be shown or hidden by their entity_id using _show_entities_ and _hide_entities_ using the same logic as _Areas_ above.
 ```yaml
 config:
   show_entities:
@@ -362,7 +362,7 @@ config:
 This allows the user to access the whole dashboard and control all entities, but not to change any settings or exit the dashboard.
 Access can be limited to only parts of the dashboard using the views, areas, etc. settings described above.
 
-# An example dashboard config
+# An example dashboard configuration
 The following sets the dashboard's name and default background, configures Kiosk Mode for the pre-release version, makes the hkdb_show_sidebar toggle only affect admin users, and hides the garage area and related entities:
 ```yaml
 type: custom:homekit-dashboard
