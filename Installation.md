@@ -30,11 +30,11 @@ Install manually via [Github][cardMod] or via HACS:
 
 [![Open in HACS at your Home Assistant instance.][hacsBadge]][cardModHacs]
 
-Once installed follow the steps under [Performance improvements][cardModOptim].
+Once installed optionally (but recommended) follow the steps under [Performance improvements][cardModOptim].
 
 ## Kiosk mode
-This is optional.
-It allows extra control of the layout of the dashboard.
+This is optional but highly recommended.
+It allows extra control of dashboards including layout and locking them down.
 If installed it will by default remove the unused overflow button (top right) and the sidebar and menu button (top left) for non-admin users and on mobile devices.
 You can define a boolean helper to toggle visibility of the menu button, see [here][configureKioskUrl].
 
@@ -58,28 +58,27 @@ If installing manually then on your Home Assistant instance:
 1. If it does not exist create the directory _/config/www_ and restart Home Assistant
 1. Download the [latest][latestRelease] release and unpack it
 1. Copy the contents of the unpacked _dist_ directory to _/config/www_
-1. Rename _/config/www/homekit-dashboard.js_ to _/config/www/homekit-dashboard.js?v=x.y.z_ where x.y.z is the version number of the release - this allows the front-end to recognize updates and flush its cache
-1. Add the file as a resource:
+1. Rename _/config/www/homekit-dashboard.js_ to _/config/www/homekit-dashboard.js?v=x.y.z_ where x.y.z is the version number of the release - this allows the front-end to recognize updates and reload
+1. Add that file as a resource:
 
-### If using storage mode (the default)
-1. Go to `Settings->Dashboards`, click the 3 vertical dots at the top-right corner and select _Resources_ (Note:
-if you do not see _Resources_ you need to enable _Advanced Mode_ in your User Profile)
-1. Click on _ADD RESOURCE_
-1. In the _URL_ field enter _/local/homekit-dashboard.js?v=x.y.z_ where the _x.y.z_ matches the filename from above
-1. Make sure the _Resource type_ is set to _Javascript module_
-1. Click _CREATE_
++ If using storage mode (the default)
+    1. Go to `Settings->Dashboards`, click the 3 vertical dots at the top-right corner and select _Resources_ (Note: if you do not see _Resources_ you need to enable _Advanced Mode_ in your User Profile)
+    1. Click on _ADD RESOURCE_
+    1. In the _URL_ field enter _/local/homekit-dashboard.js?v=x.y.z_ where the _x.y.z_ matches the filename from above
+    1. Make sure the _Resource type_ is set to _Javascript module_
+    1. Click _CREATE_
 
-### If using YAML mode
-1. Edit your [configuration.yaml][haConfigURL] file and add the module as an [extra_module_url][haExtraModuleURL]:
++ If using YAML mode
+    1. Edit your [configuration.yaml][haConfigURL] file and add the module as an [extra_module_url][haExtraModuleURL]:
 
-   ```yaml
-   frontend:
-     extra_module_url:
-       - /local/homekit-dashboard.js?v=x.y.z
-   ```
-1. Go to `Developer tools` and select the _YAML_ tab
-1. Under `Check and restart` click on _CHECK CONFIGURATION_ to verify the configuration
-1. Under `YAML configuration reloading` click on _ALL YAML CONFIGURATION_
+       ```yaml
+       frontend:
+         extra_module_url:
+           - /local/homekit-dashboard.js?v=x.y.z
+       ```
+    1. Go to `Developer tools` and select the _YAML_ tab
+    1. Under `Check and restart` click on _CHECK CONFIGURATION_ to verify the configuration
+    1. Under `YAML configuration reloading` click on _ALL YAML CONFIGURATION_
 
 After the resource has been added continue with [Configuring Homekit Dashboard][basicInstallationUrl] at the step beginning with "Restart Home Assistant: ".
 
