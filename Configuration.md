@@ -351,13 +351,16 @@ config:
 
 # Locking down a dashboard for a user
 
-1. Go to `Settings->People` and select the `People` tab
-1. Click on the user and make sure the _Administrator_ toggle is off
+1. Add a [kiosk_mode](#kiosk-mode) section to the dashboard's config
+1. In that section add _block_context_menu, hide_dialog_attributes_ and _hide_dialog_header_history_ for non-admin users or for this particular user and set them to true
+1. Go to `Settings->People` and select the `Users` tab
+1. Click on the user and make sure the _Administrator_ toggle is on
+1. You may need to refresh the user's device(s) to make the sidebar visible
 1. On the user's device(s) click on the user's name at the bottom of the sidebar and select the `General` tab
 1. In the _Mobile app settings_ section select the desired dashboard in the _Dashboard_ dropdown
-1. On the user's device(s) go to `Settings->Dashboards`
-1. Select the desired dashboard and click on _SET AS DEFAULT ON THIS DEVICE_
-1. In Kiosk Mode settings set _block_context_menu_ to true for non-admin users or for this particular user
+1. On the user's device(s) click on the desired dashboard on the sidebar
+1. Click on the user and make sure the _Administrator_ toggle is off
+1. Refresh the user's device(s)
 
 This allows the user to access the whole dashboard and control all entities, but not to change any settings or exit the dashboard.
 Access can be limited to only parts of the dashboard using the views, areas, etc. settings described above.
