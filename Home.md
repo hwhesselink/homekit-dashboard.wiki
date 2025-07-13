@@ -5,8 +5,9 @@ They work on Android and Apple devices and in browsers and you can have as many 
 Dashboard creation is easy, just a few clicks.
 Dashboards can be used as-is, or optionally each dashboard can be configured independently.
 
-* Give everyone their own dashboard, or multiple dashboards each with a different function
-* Set up personalized,, limited, locked-down dashboards for the kids, for staff, for guests
+Some examples of what's possible:
+* Give everyone their own personalized dashboard, or multiple dashboards each with a different function
+* Set up personalized, limited, locked-down dashboards for the kids, for staff, for guests
 * Give kids a dashboard with their own background for their room but no access to the their sibling rooms or the master bedroom :smile:
 * Make per-room tablets, or per-floor
 
