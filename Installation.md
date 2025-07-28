@@ -16,7 +16,7 @@ The requirement to have access to the Home Assistant file system can be ignored 
 You must have a valid [Github](https://github.com) account to link with HACS.
 
 # Dependencies
-These can all be installed via HACS or manually, see their Github pages.
+These are required for Homekit Dashboard to work.
 
 ## Mushroom cards
 Most of the cards Homekit Dashboard uses are mushroom cards.
@@ -32,29 +32,16 @@ Install manually via [Github][cardMod] or via HACS:
 
 Once installed optionally (but recommended) follow the steps under [Performance improvements][cardModOptim].
 
-## Kiosk mode
-This is optional but highly recommended.
-It allows extra control of dashboards including layout and locking them down.
-If installed it will by default remove the unused overflow button (top right) and the sidebar and menu button (top left) for non-admin users and on mobile devices.
-You can define a boolean helper to toggle visibility of the menu button, see [here][configureKioskUrl].
-
-> [!IMPORTANT]
-> See [here][kioskModeVersion] for information about version compatibility.
-> If you're running a version of Home Assistant earlier than 2025.5.0 then you need to install Kiosk Mode v6.7.0 or earlier.
-> If you install the pre-release version (v8) of Kiosk Mode you need to [manually set][configureKioskNewUrl] the configuration.
-
-Install manually via [Github][kioskMode] or via HACS:
-
-[![Open in HACS at your Home Assistant instance.][hacsBadge]][kioskModeHacs]
-
 # Installing Homekit Dashboard
 ## Via HACS
 This is the easiest way:
 
 [![Open in HACS at your Home Assistant instance.][hacsBadge]][homekitDashboardHacs]
 
-## Manual Install
-If installing manually then on your Home Assistant instance:
+Install any desired [optional cards](#optional-cards) and then continue with [Configuring Homekit Dashboard - restart Home Assistant][basicInstallationUrlRestart].
+
+## Via manual Install
+If not installing via HACS then on your Home Assistant instance:
 1. If it does not exist create the directory _/config/www_ and restart Home Assistant
 1. Download the [latest][latestRelease] release and unpack it
 1. Copy the contents of the unpacked _dist_ directory to _/config/www_
@@ -80,7 +67,49 @@ If installing manually then on your Home Assistant instance:
     1. Under `Check and restart` click on _CHECK CONFIGURATION_ to verify the configuration
     1. Under `YAML configuration reloading` click on _ALL YAML CONFIGURATION_
 
-After the resource has been added continue with [Configuring Homekit Dashboard][basicInstallationUrl] at the step beginning with "Restart Home Assistant: ".
+After the resource has been added install any desired [optional cards](#optional-cards) (below) and then continue with [Configuring Homekit Dashboard - restart Home Assistant][basicInstallationUrlRestart].
+
+# Optional cards
+These add extra functionality to dashboards.
+Simply installing them adds basic functionality, they can be [further configured][configurationOptCardsUrl] per dashboard.
+
+## Kiosk mode
+Optional but highly recommended.
+This allows extra control of dashboards including layout and locking them down.
+If installed it will by default remove the unused overflow button (top right) and the sidebar and menu button (top left) for non-admin users and on mobile devices.
+You can define a boolean helper to toggle visibility of the menu button, see [here][configureKioskUrl].
+
+> [!IMPORTANT]
+> See [here][kioskModeVersion] for information about version compatibility.
+> If you're running a version of Home Assistant earlier than 2025.5.0 then you need to install Kiosk Mode v6.7.0 or earlier.
+> If you install the pre-release version (v8) of Kiosk Mode you need to [manually set][configureKioskNewUrl] the configuration.
+
+Install manually via [Github][kioskMode] or via HACS:
+
+[![Open in HACS at your Home Assistant instance.][hacsBadge]][kioskModeHacs]
+
+## Header position card
+Move the menubar to the bottom of the screen depending on screen size.
+
+Install manually via [Github][headerPosition] or via HACS:
+
+[![Open in HACS at your Home Assistant instance.][hacsBadge]][headerPositionHacs]
+
+## Advanced camera card
+Formerly known as Frigate Card, a comprehensive camera card originally developed for the [Frigate NVR](https://docs.frigate.video) system.
+
+Install manually via [Github][advancedCameraCard] or via HACS:
+
+[![Open in HACS at your Home Assistant instance.][hacsBadge]][advancedCameraCardHacs]
+
+## WebRTC camera card
+A camera card for real-time viewing of almost any camera stream optimized for low latency.
+
+Install manually via [Github][webrtcCard] or via HACS:
+
+[![Open in HACS at your Home Assistant instance.][hacsBadge]][webrtcCardHacs]
+
+If you were in the process of intalling Homekit Dashboard continue with [Configuring Homekit Dashboard - restart Home Assistant][basicInstallationUrlRestart].
 
 <!-- Repository References -->
 [repositoryUrl]: https://github.com/hwhesselink/homekit-dashboard
@@ -88,10 +117,12 @@ After the resource has been added continue with [Configuring Homekit Dashboard][
 [discussionsUrl]: https://github.com/hwhesselink/homekit-dashboard/discussions
 [wikiUrl]: https://github.com/hwhesselink/homekit-dashboard/wiki
 [basicInstallationUrl]: https://github.com/hwhesselink/homekit-dashboard#configuring-homekit-dashboard
+[basicInstallationUrlRestart]: https://github.com/hwhesselink/homekit-dashboard#readme-restart-home-assistant
 [installationUrl]: https://github.com/hwhesselink/homekit-dashboard/wiki#installation
 [latestRelease]: https://github.com/hwhesselink/homekit-dashboard/releases/latest
 [homekitDashboardHacs]: https://my.home-assistant.io/redirect/hacs_repository/?owner=hwhesselink&repository=homekit-dashboard&category=plugin
 [configurationUrl]: https://github.com/hwhesselink/homekit-dashboard/wiki/Configuration
+[configurationOptCardsUrl]: https://github.com/hwhesselink/homekit-dashboard/wiki/Configuration/#optional-cards
 [configureKioskUrl]: https://github.com/hwhesselink/homekit-dashboard/wiki/Configuration#kiosk-mode
 [configureKioskNewUrl]: https://github.com/hwhesselink/homekit-dashboard/wiki/Configuration#kiosk-mode-new-style-config
 
@@ -104,6 +135,12 @@ After the resource has been added continue with [Configuring Homekit Dashboard][
 [kioskMode]: https://github.com/NemesisRE/kiosk-mode#kiosk-mode
 [kioskModeHacs]: https://my.home-assistant.io/redirect/hacs_repository/?owner=NemesisRE&repository=kiosk-mode
 [kioskModeVersion]: https://github.com/NemesisRE/kiosk-mode#installation
+[headerPosition]: https://github.com/xBourner/header-position-card#header-position-card
+[headerPositionHacs]: https://my.home-assistant.io/redirect/hacs_repository/?owner=xBourner&repository=header-position-card
+[advancedCameraCard]: https://github.com/dermotduffy/advanced-camera-card#advanced-camera-card
+[advancedCameraCardHacs]: https://my.home-assistant.io/redirect/hacs_repository/?owner=dermotduffy&repository=advanced-camera-card
+[webrtcCard]: https://github.com/AlexxIT/WebRTC#webrtc-camera
+[webrtcCardHacs]: https://my.home-assistant.io/redirect/hacs_repository/?owner=AlexxIT&repository=WebRTC
 
 <!-- HACS References -->
 [hacsUrl]: https://hacs.xyz

@@ -5,7 +5,7 @@ There are 3 types of page:
 1. Lists
 
 [Views](#views) are the top-level pages, they show various aspects of your Home Assistant installation.
-The default views are _Home, Climate, Lights, Security, Media, Water_, and you select them with the icons at the top of the page.
+The default views are _Home, Climate, Lights, Security, Media, Water_, and you select them with the icons on the menubar.
 The Home page shows the entities that you have given the _On Home View_ and/or _Favorite_ labels.
 The other views are automatically populated with relevant entities, for instance locks, windows, doors, alarm systems, etc. on the Security page.
 
@@ -169,6 +169,18 @@ Also, one concerns climate and the other security.
 
 To simplify this Homekit Dashboard follows the Apple Home app and classifies all _cover_ entities with device_class _door, garage, garage_door, gate, lock, tamper and window_ as having domain _security_ and all other _cover_ entities as having domain _climate_.
 
+### Other domains
+
+Homekit Dashboard uses [Views](#views) to classify domains, for example a lock is assigned to the _Security_ section.
+Domains that are known to Homekit Dashboard but cannot be classified (e.g. switch) are assigned to an _Other_ section.
+Prior to version 1.1.0 this section was not shown, now by default it is.
+To restore the old behavior add this to your dashboards:
+
+```yaml
+config:
+  hide_other: true
+```
+
 ## Views
 These are the pages accessed from the icons at the top of a dashboard.
 Views can be added, reordered, and removed, and their settings can be changed.
@@ -198,6 +210,7 @@ config:
         - alarm_control_panel
         - lock
         - security
+        - camera
     - area_id: media
       name: Media
       icon: mdi:music
@@ -215,6 +228,18 @@ The _icon_ is shown at the top of view pages, _name_ is shown as the view title 
 _Domains_ lists the kinds of entity that the view will show.
 The _home_ view has no _domains_ field as it is populated by setting labels on entities.
 The view's _area_id_ must remain the same but the _name_, _icon_ and _domains_ values can be changed.
+
+To modify a dashboard's views copy the above YAML to its config and make changes there.
+For example to move cameras to their own view:
+1. remove _camera_ from the security view domains list
+1. add the following view:
+```yaml
+    - area_id: camera
+      name: Cameras
+      icon: mdi:webcam
+      domains:
+        - camera
+```
 
 Note that adding a _views_ section will override a _home_name_ setting.
 
@@ -274,6 +299,50 @@ config:
     - media_player.living_room_tv
 ```
 
+## Cameras
+Cameras are assigned to the _Security_ view by default.
+They can been shown by 3 different cards: the built-in picture-entity card and the [Optional cards](Installation#optional) _advanced-camera-card_ and _webrtc-camera_.
+Homekit Dashboard will search for _advanced-camera-card_, _webrtc-camera_ and _picture-entity_ in that order and will use the first one that is installed.
+This can be overridden:
+```yaml
+config:
+  cameras:
+    card: webrtc-camera
+```
+which will use webrtc-camera, if installed, even if advanced-camera-card has also been installed.
+
+Card-specific settings can be added under the card type name:
+```yaml
+config:
+  cameras:
+    card: webrtc-camera
+    advanced-camera-card:
+      menu:
+        style: overlay
+    webrtc-camera:
+      ui: false
+```
+
+These settings can also be added per camera under the camera name (with the "camera." prefix removed):
+```yaml
+config:
+  cameras:
+    webrtc-camera:
+      ui: false
+    front_porch:
+      card: webrtc-camera
+      advanced-camera-card:
+        menu:
+          style: overlay
+      webrtc-camera:
+        url: go2rtc_stream_name
+        ui: true
+```
+
+Camera-specific settings will override settings under `cameras`.
+
+Homekit Dashboard will configure the card with the camera's entity_id (here _camera.front_porch_).
+In the case of the webrtc-camera card this can be overridden (as shown here) by specifying a `url` field per the [WebRTC documentation](https://github.com/AlexxIT/WebRTC#configuration).
 
 ## Kiosk Mode
 > [!IMPORTANT]
@@ -347,6 +416,36 @@ config:
       hide_overflow: true
     non_admin_settings:
       hide_overflow: true
+```
+
+## Menubar at bottom
+If the optional [Header position card](https://github.com/xBourner/header-position-card#header-position-card) is installed will move the top menubar to the bottom of the screen depending on screen size.
+Possible screen sizes are _mobile, tablet, desktop, wide_ and _custom_.
+If no configuration is given the size defaults to _mobile_.
+The following will put the menubar at the bottom for screens less than 1024 pixels wide:
+```yaml
+config:
+  top_menu_at_bottom:
+    screen:
+      - mobile
+      - tablet
+```
+
+The following will put the menubar at the bottom for screens 900 pixels wide or more:
+```yaml
+config:
+  top_menu_at_bottom:
+    screen:
+      - custom
+    custom_width: 900
+```
+
+Use _none_ if the card is installed but the menubar should never be moved to the bottom for this dashboard:
+```yaml
+config:
+  top_menu_at_bottom:
+    screen:
+      - none
 ```
 
 # Locking down a dashboard for a user
