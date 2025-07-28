@@ -131,7 +131,7 @@ Homekit Dashboard looks for a background image for views and areas in the follow
 1. an image assigned to an area
 1. a dashboard-specific default image specified with config option `background_image`
 1. a default image from the HACS install
-1. image _/local/view_background.jpg_ which was installed if the steps in [manual install](https://github.com/hwhesselink/homekit-dashboard/wiki/Installation#manual-install) were followed
+1. image _/local/view_background.jpg_ which was installed if the steps in [manual install](https://github.com/hwhesselink/homekit-dashboard/wiki/Installation#via-manual-install) were followed
 
 and picks the first one it finds, or shows a warning background if no image is found.
 
@@ -301,7 +301,7 @@ config:
 
 ## Cameras
 Cameras are assigned to the _Security_ view by default.
-They can been shown by 3 different cards: the built-in picture-entity card and the [Optional cards](Installation#optional) _advanced-camera-card_ and _webrtc-camera_.
+They can been shown by 3 different cards: the built-in picture-entity card and the [Optional cards](Installation#optional-cards) _advanced-camera-card_ and _webrtc-camera_.
 Homekit Dashboard will search for _advanced-camera-card_, _webrtc-camera_ and _picture-entity_ in that order and will use the first one that is installed.
 This can be overridden:
 ```yaml
