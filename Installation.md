@@ -24,7 +24,7 @@ Install manually via [Github][mushroomCards] or via HACS:
 
 [![Open in HACS at your Home Assistant instance.][hacsBadge]][mushroomCardsHacs]
 
-## Card-mod 3
+## Card-mod
 Used by Homekit Dashboard to style and tune various elements using CSS.
 Install manually via [Github][cardMod] or via HACS:
 
@@ -129,7 +129,7 @@ If you were in the process of intalling Homekit Dashboard continue with [Configu
 <!-- Dependency References -->
 [mushroomCards]: https://github.com/piitaya/lovelace-mushroom#-mushroom
 [mushroomCardsHacs]: https://my.home-assistant.io/redirect/hacs_repository/?owner=piitaya&repository=lovelace-mushroom
-[cardMod]: https://github.com/thomasloven/lovelace-card-mod#card-mod-3
+[cardMod]: https://github.com/thomasloven/lovelace-card-mod#card-mod-4
 [cardModOptim]: https://github.com/thomasloven/lovelace-card-mod#performance-improvements
 [cardModHacs]: https://my.home-assistant.io/redirect/hacs_repository/?owner=thomasloven&repository=lovelace-card-mod
 [kioskMode]: https://github.com/NemesisRE/kiosk-mode#kiosk-mode
